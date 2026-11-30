@@ -344,7 +344,7 @@ The API endpoints were tested using Postman. MongoDB Compass was used to verify 
 | Update bookmark | Own bookmark updated | Bookmark updated successfully | ✅ Successful |
 | Delete bookmark | Own bookmark deleted | Bookmark deleted successfully | ✅ Successful |
 | Access without token | Request rejected | `401 Unauthorized` returned | ✅ Successful |
-| Access another user's bookmark | Unauthorized access prevented | Ownership-protection test performed | ✅ Tested |
+| Access another user's bookmark | Unauthorized access prevented | Student D received `404 Not Found` when attempting to access Student C's bookmark | ✅ Successful |
 | MongoDB database verification | Database and collections visible | Database and collections verified | ✅ Successful |
 | MongoDB bookmark verification | Bookmark document stored with user reference | Bookmark document verified | ✅ Successful |
 
@@ -430,4 +430,6 @@ I gained practical experience with:
 - Testing APIs using Postman.
 - Verifying stored data using MongoDB Compass.
 
-One of the most important things I learned was that authentication alone is not enough to secure
+One of the most important things I learned was that authentication alone is not enough to secure  an application. It is also necessary to verify resource ownership so that users can only access and manage their own data.
+
+Overall, this project strengthened my understanding of backend development, authentication, authorization, database operations, and API security.
