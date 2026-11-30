@@ -120,5 +120,34 @@ router.put("/:id", authMiddleware, async (req, res) => {
     }
 });
 
-// 9. Export the router for use in index.js
+// 9. Delete a bookmark belonging to the logged-in user
+router.delete("/:id", authMiddleware, async (req, res) => {
+    try {
+        // 9.1 Find and delete the bookmark owned by the logged-in user
+        const deletedBookmark = await Bookmark.findOneAndDelete({
+            _id: req.params.id,
+            user: req.user._id,
+        });
+
+        // 9.2 Check whether the bookmark exists
+        if (!deletedBookmark) {
+            return res.status(404).json({
+                message: "Bookmark not found.",
+            });
+        }
+
+        // 9.3 Confirm successful deletion
+        res.status(200).json({
+            message: "Bookmark deleted successfully!",
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Error deleting bookmark.",
+            error: error.message,
+        });
+    }
+});
+
+// 10. Export the router for use in index.js
 export default router;
