@@ -13,6 +13,9 @@ import passport from "./config/passport.js";
 // 4. Import user-related routes
 import userRoutes from "./routes/userRoutes.js";
 
+// 4.1 Import bookmark-related routes
+import bookmarkRoutes from "./routes/bookmarkRoutes.js";
+
 // 5. Create an Express application
 const app = express();
 
@@ -24,6 +27,9 @@ app.use(passport.initialize());
 
 // 7. Connect user routes to the application
 app.use("/api/users", userRoutes);
+
+// 7.1 Connect bookmark routes to the application
+app.use("/api/bookmarks", bookmarkRoutes);
 
 // 8. Define the port using environment variables
 const PORT = process.env.PORT || 3000;

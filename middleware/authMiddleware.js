@@ -1,10 +1,6 @@
 // Import jsonwebtoken
 import jwt from "jsonwebtoken";
 
-// Verify the JWT using the secret stored in the environment variables
-const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-
 // Middleware to authenticate incoming requests
 const authMiddleware = (req, res, next) => {
     // Get the Authorization header
@@ -22,7 +18,7 @@ const authMiddleware = (req, res, next) => {
 
     try {
         // Verify the token
-        const decoded = jwt.verify(token, secret);
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
         // Attach decoded user information to the request
         req.user = decoded;
