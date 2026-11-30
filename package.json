@@ -1,0 +1,30 @@
+{
+  "name": "sba-14-secure-web-portal",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/divzmadhu/SBA-14-Secure-Web-Portal.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/divzmadhu/SBA-14-Secure-Web-Portal/issues"
+  },
+  "homepage": "https://github.com/divzmadhu/SBA-14-Secure-Web-Portal#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1",
+    "passport": "^0.7.0",
+    "passport-github2": "^0.1.12"
+  }
+}
