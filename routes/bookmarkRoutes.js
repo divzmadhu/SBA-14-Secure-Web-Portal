@@ -83,5 +83,42 @@ router.get("/:id", authMiddleware, async (req, res) => {
     }
 });
 
-// 8. Export the router for use in index.js
+// 8. Update a bookmark belonging to the logged-in user
+router.put("/:id", authMiddleware, async (req, res) => {
+    try {
+        // 8.1 Get the updated bookmark details from the request body
+        const { title, url } = req.body;
+
+        // 8.2 Find and update the bookmark owned by the logged-in user
+        const updatedBookmark = await Bookmark.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                user: req.user._id,
+            },
+            { title, url },
+            { new: true, runValidators: true }
+        );
+
+        // 8.3 Check whether the bookmark exists
+        if (!updatedBookmark) {
+            return res.status(404).json({
+                message: "Bookmark not found.",
+            });
+        }
+
+        // 8.4 Return the updated bookmark
+        res.status(200).json({
+            message: "Bookmark updated successfully!",
+            bookmark: updatedBookmark,
+        });
+
+    } catch (error) {
+        res.status(400).json({
+            message: "Error updating bookmark.",
+            error: error.message,
+        });
+    }
+});
+
+// 9. Export the router for use in index.js
 export default router;
