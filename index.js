@@ -7,6 +7,9 @@ import express from "express";
 // 3. Import the MongoDB connection function
 import connectDB from "./config/db.js";
 
+// 3.1 Import Passport configuration
+import passport from "./config/passport.js";
+
 // 4. Import user-related routes
 import userRoutes from "./routes/userRoutes.js";
 
@@ -15,6 +18,9 @@ const app = express();
 
 // 6. Allow Express to read JSON data from incoming requests
 app.use(express.json());
+
+// 6.1 Initialize Passport authentication
+app.use(passport.initialize());
 
 // 7. Connect user routes to the application
 app.use("/api/users", userRoutes);

@@ -10,11 +10,17 @@ import User from "../models/User.js";
 // 3. Import jsonwebtoken to generate JWT tokens
 import jwt from "jsonwebtoken";
 
+// 3.3 Import Passport to handle GitHub authentication
+import passport from "../config/passport.js";
+
+
 // 3.1 Retrieve the JWT secret from environment variables
 const secret = process.env.JWT_SECRET;
 
+
 // 3.2 Set the token expiration time
 const expiration = "2h";
+
 
 // 4. Create a router instance
 const router = express.Router();
@@ -65,44 +71,44 @@ router.post("/register", async (req, res) => {
     }
 });
 
-// 7. POST /api/users/login - Authenticate an existing user
+// 6. POST /api/users/login - Authenticate an existing user
 router.post("/login", async (req, res) => {
     try {
-        // 7.1 Extract email and password from request body
+        // 6.1 Extract email and password from request body
         const { email, password } = req.body;
 
-        // 7.2 Find the user using the provided email
+        // 6.2 Find the user using the provided email
         const user = await User.findOne({ email });
 
-        // 7.3 Check whether the user exists
+        // 6.3 Check whether the user exists
         if (!user) {
             return res.status(400).json({
                 message: "Incorrect email or password."
             });
         }
 
-        // 7.4 Compare the provided password with the stored hashed password
+        // 6.4 Compare the provided password with the stored hashed password
         const isPasswordCorrect = await user.isCorrectPassword(password);
 
-        // 7.5 Return an error if the password is incorrect
+        // 6.5 Return an error if the password is incorrect
         if (!isPasswordCorrect) {
             return res.status(400).json({
                 message: "Incorrect email or password."
             });
         }
 
-        // 7.6 Create the JWT payload
+        // 6.6 Create the JWT payload
         const payload = {
             _id: user._id,
             username: user.username
         };
 
-        // 7.7 Generate a signed JWT
+        // 6.7 Generate a signed JWT
         const token = jwt.sign(payload, secret, {
             expiresIn: expiration
         });
 
-        // 7.8 Return the token and user information
+        // 6.8 Return the token and user information
         res.status(200).json({
             message: "Login successful!",
             token,
@@ -114,7 +120,7 @@ router.post("/login", async (req, res) => {
         });
 
     } catch (error) {
-        // 7.9 Handle login errors
+        // 6.9 Handle login errors
         res.status(500).json({
             message: "Login failed.",
             error: error.message
@@ -122,5 +128,46 @@ router.post("/login", async (req, res) => {
     }
 });
 
-// 8. Export the router to use it in index.js
+// 7. GET /auth/github - Start GitHub authentication
+router.get(
+    "/auth/github",
+    passport.authenticate("github", {
+        scope: ["user:email"],
+        session: false
+    })
+);
+
+// 8. GET /auth/github/callback - Handle GitHub authentication response
+router.get(
+    "/auth/github/callback",
+    passport.authenticate("github", {
+        session: false,
+        failureRedirect: "/"
+    }),
+    (req, res) => {
+        // 8.1 Create JWT payload using the authenticated user
+        const payload = {
+            _id: req.user._id,
+            username: req.user.username
+        };
+
+        // 8.2 Generate JWT token
+        const token = jwt.sign(payload, secret, {
+            expiresIn: expiration
+        });
+
+        // 8.3 Return the token and user information
+        res.status(200).json({
+            message: "GitHub login successful!",
+            token,
+            user: {
+                _id: req.user._id,
+                username: req.user.username,
+                email: req.user.email
+            }
+        });
+    }
+);
+
+// 9. Export the router to use it in index.js
 export default router;
